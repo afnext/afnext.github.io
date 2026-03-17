@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Flamingo Next (AF-Next)</title>
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #e94560;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #333;
+      --text-light: #666;
+      --border: #e0e0e0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #16213e);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p.subtitle {
+      font-size: 1.15rem;
+      opacity: 0.85;
+      max-width: 800px;
+      margin: 0.5rem auto 0;
+    }
+
+    .badge-row {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    section { margin-bottom: 2.5rem; }
+
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+      padding-bottom: 0.25rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p { font-size: 0.95rem; color: var(--text-light); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td { padding: 0.7rem 1rem; text-align: left; font-size: 0.9rem; }
+    th { background: var(--primary); color: white; font-weight: 600; }
+    tr:nth-child(even) { background: #f4f4f8; }
+    td:last-child { font-weight: 600; }
+
+    .highlight { color: var(--accent); }
+
+    ul.feature-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul.feature-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    ul.feature-list li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    ul.feature-list li:last-child { border-bottom: none; }
+
+    .pipeline {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .pipeline-step {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 1rem 1.2rem;
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+      position: relative;
+    }
+
+    .pipeline-step:not(:last-child)::after {
+      content: "\2192";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      color: var(--accent);
+      z-index: 1;
+    }
+
+    .pipeline-step strong { display: block; color: var(--primary); margin-bottom: 0.3rem; }
+    .pipeline-step span { font-size: 0.82rem; color: var(--text-light); }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Audio Flamingo Next</h1>
+  <p class="subtitle">Next-Generation Open Audio-Language Model for Speech, Sound, and Music Understanding &amp; Reasoning</p>
+  <div class="badge-row">
+    <span class="badge">Open Source</span>
+    <span class="badge">20+ Benchmarks SOTA</span>
+    <span class="badge">Up to 30 min Audio</span>
+    <span class="badge">128K Context</span>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2>Overview</h2>
+    <p>
+      <strong>Audio Flamingo Next (AF-Next)</strong> is the most capable model in the Audio Flamingo series. It is a large audio-language model (LALM) designed to advance understanding and reasoning over speech, environmental sounds, and music. AF-Next is the first fully open LALM to scale audio understanding beyond academic datasets, leveraging internet-scale audio data and targeted post-training for reasoning.
+    </p>
+  </section>
+
+  <section>
+    <h2>Key Contributions</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Stronger Foundation</h3>
+        <p>A significantly improved foundational audio-language model with higher accuracy across diverse audio understanding tasks.</p>
+      </div>
+      <div class="card">
+        <h3>Internet-Scale Data</h3>
+        <p>Scalable strategies for constructing large-scale audio understanding and reasoning data beyond existing academic benchmarks.</p>
+      </div>
+      <div class="card">
+        <h3>Long Audio Support</h3>
+        <p>Support for long and complex audio inputs up to 30 minutes with 128K token context length.</p>
+      </div>
+      <div class="card">
+        <h3>Temporal Audio CoT</h3>
+        <p>A new reasoning paradigm that explicitly grounds intermediate reasoning steps to timestamps in long audio for improved interpretability.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Architecture</h2>
+    <p>AF-Next consists of four main components:</p>
+    <ul class="feature-list">
+      <li><strong>AF-Whisper Audio Encoder</strong> &mdash; Whisper-based encoder further pre-trained on multilingual speech and multi-talker ASR data with sliding window feature extraction</li>
+      <li><strong>Audio Projector (Adaptor)</strong> &mdash; Projects audio embeddings into the language model embedding space</li>
+      <li><strong>Large Language Model Backbone</strong> &mdash; Text-only pre-trained LLM serving as the reasoning core</li>
+      <li><strong>Streaming TTS</strong> &mdash; Enables voice output for interactive audio dialogue</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Training Pipeline</h2>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <strong>Stage 1</strong>
+        <span>Pre-training: Adaptor only<br>Audio: 30s | Ctx: 8K</span>
+      </div>
+      <div class="pipeline-step">
+        <strong>Stage 2</strong>
+        <span>Pre-training: Encoder + Adaptor<br>Audio: 1 min | Ctx: 8K</span>
+      </div>
+      <div class="pipeline-step">
+        <strong>Stage 3</strong>
+        <span>Mid-training: Full Fine-Tuning<br>Audio: 10 min | Ctx: 24K</span>
+      </div>
+      <div class="pipeline-step">
+        <strong>Stage 4</strong>
+        <span>Mid-training + Post-training<br>Audio: 30 min | Ctx: 128K</span>
+      </div>
+    </div>
+    <p style="font-size:0.9rem; color:var(--text-light); text-align:center;">
+      Post-training includes SFT + GRPO-based reinforcement learning. Two checkpoints released: <strong>AF-Next-Instruct</strong> and <strong>AF-Next-Think</strong>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Benchmark Results</h2>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Benchmark</th>
+          <th>Metric</th>
+          <th>Prior SOTA</th>
+          <th>AF-Next</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>MMAU (Avg)</td><td>ACC</td><td>72.42</td><td class="highlight">74.20</td></tr>
+        <tr><td>MMAU-Pro</td><td>ACC</td><td>55.7</td><td class="highlight">56.9</td></tr>
+        <tr><td>MMAR</td><td>ACC</td><td>58.5</td><td class="highlight">58.9</td></tr>
+        <tr><td>NonSpeech7K</td><td>ACC</td><td>85.7</td><td class="highlight">86.2</td></tr>
+        <tr><td>CMM Hallucination</td><td>ACC</td><td>86.5</td><td class="highlight">87.0</td></tr>
+        <tr><td>CompA-R (test)</td><td>ACC</td><td>98.0</td><td class="highlight">98.7</td></tr>
+        <tr><td>MuchoMusic</td><td>ACC</td><td>47.4</td><td class="highlight">75.6</td></tr>
+        <tr><td>LongAudioBench</td><td>GPT</td><td>68.6</td><td class="highlight">73.9</td></tr>
+        <tr><td>LongAudioBench +Speech</td><td>GPT</td><td>72.9</td><td class="highlight">81.2</td></tr>
+        <tr><td>Medley-Solos-DB</td><td>ACC</td><td>85.80</td><td class="highlight">92.13</td></tr>
+        <tr><td>LibriSQA</td><td>GPT</td><td>8.7</td><td class="highlight">9.3</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Capabilities</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Speech</h3>
+        <p>ASR, multi-talker ASR, multilingual ASR, audio speech translation, timestamped diarization</p>
+      </div>
+      <div class="card">
+        <h3>Sound</h3>
+        <p>Environmental sound classification, audio captioning, long-form audio captioning, sound event detection</p>
+      </div>
+      <div class="card">
+        <h3>Music</h3>
+        <p>Instrument recognition, music information retrieval, music captioning, temporal music understanding</p>
+      </div>
+      <div class="card">
+        <h3>Reasoning</h3>
+        <p>Multi-turn audio chat, long audio QA, needle-in-haystack QA, temporal chain-of-thought reasoning</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Datasets</h2>
+    <ul class="feature-list">
+      <li><strong>AudioSkills-XL</strong> &mdash; Expanded skill-based QA data from academic and real-world sources</li>
+      <li><strong>LongAudio-XL</strong> &mdash; Large-scale long-form audio data (up to 30 min) with captions and QA</li>
+      <li><strong>AF-Think</strong> &mdash; 43K training samples with temporal chain-of-thought reasoning traces (avg 446 words)</li>
+      <li><strong>AF-Chat</strong> &mdash; Multi-turn conversational audio dialogue data</li>
+      <li><strong>Multilingual ASR/AST</strong> &mdash; Emilia, CoVoST, MUST, Amazon-SIFT, ALI meeting, aishell, Granary</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Technical Highlights</h2>
+    <ul class="feature-list">
+      <li>Trained on <strong>128 NVIDIA H100 GPUs</strong></li>
+      <li><strong>Hybrid Sequence Parallelism</strong> combining Ulysses (intra-node all-to-all) and Ring attention (inter-node)</li>
+      <li><strong>Sequence Packing</strong> with SP-aware sampling for efficient heterogeneous-length training</li>
+      <li><strong>Curriculum Learning</strong> with progressive data upweighting based on validation performance</li>
+      <li><strong>GRPO-based Reinforcement Learning</strong> for post-training reasoning improvement</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Audio Flamingo Next &mdash; Anonymous ACL Submission</p>
+  <p>Two model checkpoints available: AF-Next-Instruct &amp; AF-Next-Think</p>
+</footer>
+
+</body>
+</html>
